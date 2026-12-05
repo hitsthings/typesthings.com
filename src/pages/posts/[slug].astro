@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPublishedPosts, readingTime, tagSlug, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, date, tags, description } = post.data;
+const yearsOld = new Date().getUTCFullYear() - date.getUTCFullYear();
+---
+
+<Base title={title} description={description} type="article">
+  <article class="post">
+    <header>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        · {readingTime(post.body ?? '')} min read
+      </p>
+      {yearsOld >= 5 && <p class="archive-note">From the archive: this post is from {date.getUTCFullYear()}.</p>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    {
+      tags.length > 0 && (
+        <footer>
+          <h2>Filed under</h2>
+          <ul class="tags">
+            {tags.map((tag) => (
+              <li>
+                <a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+              </li>
+            ))}
+          </ul>
+        </footer>
+      )
+    }
+  </article>
+</Base>

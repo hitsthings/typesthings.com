@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getPublishedPosts } from '../lib/posts';
+import { getProjects } from '../lib/projects';
+import { site } from '../site';
+
+const recentPosts = (await getPublishedPosts()).slice(0, 5);
+const featured = (await getProjects()).filter((p) => p.data.featured);
+---
+
+<Base>
+  <section class="intro">
+    <h1>{site.name}</h1>
+    <p class="lede">{site.description}</p>
+    <p>I like to type things. Mostly about web development and startups.</p>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section>
+        <h2>Selected work</h2>
+        <div class="project-grid">
+          {featured.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+        <p><a href="/projects/">All projects →</a></p>
+      </section>
+    )
+  }
+
+  <section>
+    <h2>Recent writing</h2>
+    <PostList posts={recentPosts} />
+    <p><a href="/posts/">All writing →</a></p>
+  </section>
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+const work = projects.filter((p) => p.data.kind === 'work');
+const volunteer = projects.filter((p) => p.data.kind === 'volunteer');
+const openSource = projects.filter((p) => p.data.kind === 'open-source');
+---
+
+<Base title="Projects">
+  <h1>Things I’ve made</h1>
+  <section>
+    <h2>Work</h2>
+    <div class="project-grid">{work.map((project) => <ProjectCard project={project} />)}</div>
+  </section>
+  <section>
+    <h2>Volunteer</h2>
+    <div class="project-grid">{volunteer.map((project) => <ProjectCard project={project} />)}</div>
+  </section>
+  <section>
+    <h2>Open source</h2>
+    <div class="project-grid">{openSource.map((project) => <ProjectCard project={project} />)}</div>
+    <p>Check out my <a href="https://github.com/hitsthings">GitHub profile</a> for more.</p>
+  </section>
+</Base>
