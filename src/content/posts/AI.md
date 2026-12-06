@@ -4,8 +4,11 @@ date: 2026-12-05
 description: AI isn't a technical conundrum, it's a political one.
 tags:
   - AI
-draft: true
 ---
+
+*WIP This article is actively being worked on...*
+
+===
 
 There are a lot of people worried about Artificial Intelligence. Rightly so. AI is a huge change to how we function as a society. But I think the fears people have are somewhat misaligned to the fears they should have.
 
