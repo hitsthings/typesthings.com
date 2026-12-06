@@ -1,0 +1,73 @@
+---
+// Click (or Enter on) an image in post or case study content to view it full size.
+// Turn it off for a page with `lightbox: false` in frontmatter, or per HTML image with
+// data-lightbox="off". data-lightbox="on" forces it on, even for small images.
+---
+
+<dialog class="lightbox" aria-label="Image viewer">
+  <form method="dialog">
+    <button class="lightbox-close" aria-label="Close">×</button>
+  </form>
+  <figure>
+    <img class="lightbox-image" alt="" />
+    <figcaption>
+      <span class="lightbox-caption"></span>
+      <a class="lightbox-link" hidden>Open link ↗</a>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script>
+  // Images displayed narrower than this (inline icons and the like) aren't worth enlarging.
+  const MIN_WIDTH = 200;
+
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const image = dialog.querySelector<HTMLImageElement>('.lightbox-image')!;
+  const caption = dialog.querySelector<HTMLElement>('.lightbox-caption')!;
+  const link = dialog.querySelector<HTMLAnchorElement>('.lightbox-link')!;
+
+  function makeZoomable(img: HTMLImageElement) {
+    const setting = img.closest<HTMLElement>('[data-lightbox]')?.dataset.lightbox;
+    if (setting === 'off') return;
+    if (setting !== 'on' && img.width < MIN_WIDTH) return;
+    img.classList.add('zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', `Enlarge image${img.alt ? `: ${img.alt}` : ''}`);
+  }
+
+  for (const img of document.querySelectorAll<HTMLImageElement>('.prose img')) {
+    if (img.complete) makeZoomable(img);
+    else img.addEventListener('load', () => makeZoomable(img), { once: true });
+  }
+
+  function open(img: HTMLImageElement) {
+    image.src = img.currentSrc || img.src;
+    image.alt = img.alt;
+    caption.textContent = img.alt;
+    const href = img.closest('a')?.href;
+    link.hidden = !href;
+    if (href) link.href = href;
+    dialog.showModal();
+  }
+
+  document.addEventListener('click', (event) => {
+    const img = (event.target as Element).closest<HTMLImageElement>('img.zoomable');
+    if (!img) return;
+    // Linked images open the lightbox instead; the link is offered inside it.
+    event.preventDefault();
+    open(img);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const img = (event.target as Element).closest?.<HTMLImageElement>('img.zoomable');
+    if (!img || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    open(img);
+  });
+
+  // Clicking the backdrop or the image closes it.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog || event.target === image) dialog.close();
+  });
+</script>

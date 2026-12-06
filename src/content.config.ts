@@ -15,6 +15,8 @@ const posts = defineCollection({
     description: z.string().optional(),
     // Extra text for the "From the archive" note shown on older posts.
     archiveNote: z.string().optional(),
+    // Set to false to turn off click-to-enlarge for images on this page.
+    lightbox: z.boolean().default(true),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     originalURL: z.url().optional(),
@@ -29,6 +31,10 @@ const projects = defineCollection({
     logo: image().optional(),
     summary: z.string(),
     url: z.url().optional(),
+    // Link text for url on case study pages; defaults to the URL's domain.
+    urlLabel: z.string().optional(),
+    // Set to false to turn off click-to-enlarge for images on this page.
+    lightbox: z.boolean().default(true),
     // Source repository, shown as a GitHub link on the card.
     repo: z.url().optional(),
     role: z.string().optional(),

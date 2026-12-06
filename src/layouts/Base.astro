@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { site } from '../site';
 
 interface Props {
@@ -78,5 +79,6 @@ const current = Astro.url.pathname;
         </li>
       </ul>
     </footer>
+    <Lightbox />
   </body>
 </html>

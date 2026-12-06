@@ -30,7 +30,7 @@ const note = [archiveIntro, archiveNote].filter(Boolean).join(' ');
       </p>
       {note && <p class="archive-note">{note}</p>}
     </header>
-    <div class="prose">
+    <div class="prose" data-lightbox={post.data.lightbox ? undefined : 'off'}>
       <Content />
     </div>
     {

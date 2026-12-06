@@ -134,15 +134,14 @@ main section {
   margin-block: 3rem;
 }
 
-/* Section headings sit in ellipses, each tilted a little differently. Only the
-   ellipse is tilted; the text stays level. */
+/* Section headings sit in outlined ellipses, each tilted a little differently.
+   Only the ellipse is tilted; the text stays level. */
 main > section > h2 {
   --tilt: -5deg;
   position: relative;
   isolation: isolate;
   display: inline-block;
   padding: 0.45em 1.2em;
-  color: var(--bg);
   font-size: 1.25rem;
 }
 
@@ -156,8 +155,8 @@ main > section > h2::before {
   position: absolute;
   inset: 0;
   z-index: -1;
+  border: 2px solid var(--fg);
   border-radius: 50%;
-  background: var(--fg);
   rotate: var(--tilt);
 }
 
@@ -364,4 +363,114 @@ time {
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+.prose img.zoomable {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 2rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  place-items: center;
+}
+
+/* Only display is tied to [open]; layout stays the same while it fades out. */
+.lightbox[open] {
+  display: grid;
+}
+
+.lightbox::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+/* Fade in and out. allow-discrete keeps the dialog shown until the fade-out ends. */
+.lightbox,
+.lightbox::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+
+.lightbox[open],
+.lightbox[open]::backdrop {
+  opacity: 1;
+}
+
+/* The image slides up from below as it fades in, and back down as it fades out. */
+.lightbox figure {
+  translate: 0 3rem;
+  transition: translate 0.2s ease;
+}
+
+.lightbox[open] figure {
+  translate: 0 0;
+}
+
+@starting-style {
+  .lightbox[open],
+  .lightbox[open]::backdrop {
+    opacity: 0;
+  }
+
+  .lightbox[open] figure {
+    translate: 0 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox::backdrop,
+  .lightbox figure {
+    transition: none;
+  }
+}
+
+.lightbox figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.lightbox-image {
+  max-width: min(100%, 90vw);
+  max-height: 80vh;
+  cursor: zoom-out;
+  border-radius: 0.25rem;
+}
+
+.lightbox figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.lightbox-link,
+.lightbox-link:visited {
+  color: #fff;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
 }

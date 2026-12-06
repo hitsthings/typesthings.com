@@ -15,7 +15,7 @@ interface Props {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, url, repo, role, period, stack } = project.data;
+const { title, summary, url, urlLabel, repo, role, period, stack } = project.data;
 ---
 
 <Base title={title} description={summary} type="article">
@@ -26,10 +26,10 @@ const { title, summary, url, repo, role, period, stack } = project.data;
         {repo && <GitHubLink href={repo} />}
       </div>
       {(role || period) && <p class="meta">{[role, period].filter(Boolean).join(' · ')}</p>}
-      {url && <p><a href={url}>{new URL(url).hostname}</a></p>}
+      {url && <p><a href={url}>{urlLabel ?? new URL(url).hostname}</a></p>}
       {stack.length > 0 && <ul class="tags">{stack.map((item) => <li>{item}</li>)}</ul>}
     </header>
-    <div class="prose">
+    <div class="prose" data-lightbox={project.data.lightbox ? undefined : 'off'}>
       <Content />
     </div>
   </article>
