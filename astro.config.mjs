@@ -7,7 +7,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeImages from './src/plugins/rehype-images.mjs';
 
 export default defineConfig({
-  site: 'https://typesthings.com',
+  site: 'https://www.typesthings.com',
   trailingSlash: 'ignore',
   markdown: {
     // Astro's default Sätteri processor can't render single newlines as line

@@ -8,8 +8,6 @@
   },
   // Enables `wrangler preview` for pull request deployments.
   "previews": {},
-  "routes": [
-    { "pattern": "typesthings.com", "custom_domain": true },
-    { "pattern": "www.typesthings.com", "custom_domain": true }
-  ]
+  // typesthings.com redirects here via a Cloudflare Redirect Rule.
+  "routes": [{ "pattern": "www.typesthings.com", "custom_domain": true }]
 }
