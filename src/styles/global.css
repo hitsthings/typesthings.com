@@ -185,6 +185,17 @@ time {
   margin: 0;
 }
 
+.project-title h3 a,
+.project-title h1 a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.project-title h3 a:hover,
+.project-title h3 a:focus-visible {
+  text-decoration: underline;
+}
+
 .project-title {
   display: flex;
   align-items: center;
