@@ -134,6 +134,40 @@ main section {
   margin-block: 3rem;
 }
 
+/* Section headings sit in ellipses, each tilted a little differently. Only the
+   ellipse is tilted; the text stays level. */
+main > section > h2 {
+  --tilt: -5deg;
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 0.45em 1.2em;
+  color: var(--bg);
+  font-size: 1.25rem;
+}
+
+main > section > h2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--fg);
+  rotate: var(--tilt);
+}
+
+main > section:nth-of-type(4n + 2) > h2 {
+  --tilt: 4deg;
+}
+
+main > section:nth-of-type(4n + 3) > h2 {
+  --tilt: -3deg;
+}
+
+main > section:nth-of-type(4n) > h2 {
+  --tilt: 6deg;
+}
+
 .intro-head {
   display: flex;
   align-items: center;
