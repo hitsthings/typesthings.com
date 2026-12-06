@@ -8,8 +8,28 @@ const isImage = (node) =>
 const isFiller = (node) =>
   (node.type === 'text' && !node.value.trim()) || (node.type === 'element' && node.tagName === 'br');
 
+// Returns the embed URL for a YouTube watch, share or Shorts link, or undefined.
+function youtubeEmbed(src) {
+  let url;
+  try {
+    url = new URL(src);
+  } catch {
+    return undefined;
+  }
+  const host = url.hostname.replace(/^(www|m)\./, '');
+  let id;
+  if (host === 'youtu.be') id = url.pathname.slice(1);
+  else if (host === 'youtube.com') id = url.searchParams.get('v') ?? url.pathname.match(/^\/(?:shorts|embed)\/([^/]+)/)?.[1];
+  if (!id) return undefined;
+  const embed = new URL(`https://www.youtube-nocookie.com/embed/${id}`);
+  const start = parseInt(url.searchParams.get('t') ?? url.searchParams.get('start') ?? '', 10);
+  if (start) embed.searchParams.set('start', String(start));
+  return embed.href;
+}
+
 /**
- * Lazy-loads images in Markdown content, wraps images that have a title in a
+ * Turns images that link to a YouTube video into an embedded player,
+ * lazy-loads images in Markdown content, wraps images that have a title in a
  * <figure> with the title as its caption, and lays out a paragraph of several
  * images (written on consecutive lines) as a row.
  */
@@ -18,11 +38,26 @@ export default function rehypeImages() {
     visit(tree, 'element', (node, index, parent) => {
       if (node.tagName !== 'img' || !parent || index === undefined) return;
 
-      node.properties.loading = 'lazy';
-      node.properties.decoding = 'async';
-
       const caption = String(node.properties.title ?? '').trim();
       delete node.properties.title;
+
+      const embed = youtubeEmbed(String(node.properties.src ?? ''));
+      if (embed) {
+        node.tagName = 'iframe';
+        node.properties = {
+          className: ['video'],
+          src: embed,
+          title: node.properties.alt || 'YouTube video',
+          loading: 'lazy',
+          allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+          referrerPolicy: 'strict-origin-when-cross-origin',
+          allowFullScreen: true,
+        };
+      } else {
+        node.properties.loading = 'lazy';
+        node.properties.decoding = 'async';
+      }
+
       if (!caption) return;
 
       const figure = {
