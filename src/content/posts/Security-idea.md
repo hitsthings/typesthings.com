@@ -10,6 +10,9 @@ tags:
   - security
 ---
 
+
+*What can I say, I've grown since then. This isn't a great idea and plenty of better ideas have come out since that don't rely on random security requirements!*
+
 You know how some sites say your password has to be at least 6 characters? That's good for security in that more characters are harder to brute force.
 
 But it's bad for security in that the most common password on the Internet is currently "123456" - just enough to fit the length requirement with pretty much no entropy at all. You could brute force usernames always using the password "123456" and probably have a pretty decent success rate.
