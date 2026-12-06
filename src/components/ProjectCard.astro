@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import GitHubLink from './GitHubLink.astro';
 import { hasCaseStudy, type Project } from '../lib/projects';
 
 interface Props {
@@ -7,14 +8,15 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, logo, summary, url, role, period, stack } = project.data;
-const href = hasCaseStudy(project) ? `/projects/${project.id}/` : url;
+const { title, logo, summary, url, repo, role, period, stack } = project.data;
+const href = hasCaseStudy(project) ? `/projects/${project.id}/` : (url ?? repo);
 ---
 
 <article class="project-card">
   <div class="project-title">
     {logo && <Image class="project-logo" src={logo} alt="" width={32} height={32} />}
     <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+    {repo && <GitHubLink href={repo} />}
   </div>
   {(role || period) && <p class="meta">{[role, period].filter(Boolean).join(' · ')}</p>}
   <p>{summary}</p>

@@ -27,6 +27,8 @@ const projects = defineCollection({
     logo: image().optional(),
     summary: z.string(),
     url: z.url().optional(),
+    // Source repository, shown as a GitHub link on the card.
+    repo: z.url().optional(),
     role: z.string().optional(),
     period: z.string().optional(),
     stack: z.array(z.string()).default([]),

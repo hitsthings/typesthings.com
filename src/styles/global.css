@@ -191,6 +191,16 @@ time {
   gap: 0.75rem;
 }
 
+.github-link {
+  display: inline-flex;
+  color: var(--muted);
+}
+
+.github-link:hover,
+.github-link:focus-visible {
+  color: var(--fg);
+}
+
 .project-logo {
   flex-shrink: 0;
   width: 32px;
