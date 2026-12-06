@@ -14,8 +14,10 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, date, tags, description } = post.data;
+const { title, date, tags, description, archiveNote } = post.data;
 const yearsOld = new Date().getUTCFullYear() - date.getUTCFullYear();
+const archiveIntro = yearsOld >= 5 ? `From the archive: this post is from ${date.getUTCFullYear()}.` : undefined;
+const note = [archiveIntro, archiveNote].filter(Boolean).join(' ');
 ---
 
 <Base title={title} description={description} type="article">
@@ -26,7 +28,7 @@ const yearsOld = new Date().getUTCFullYear() - date.getUTCFullYear();
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         · {readingTime(post.body ?? '')} min read
       </p>
-      {yearsOld >= 5 && <p class="archive-note">From the archive: this post is from {date.getUTCFullYear()}.</p>}
+      {note && <p class="archive-note">{note}</p>}
     </header>
     <div class="prose">
       <Content />

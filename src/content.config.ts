@@ -13,6 +13,8 @@ const posts = defineCollection({
     date: z.coerce.date(),
     editDate: z.coerce.date().optional(),
     description: z.string().optional(),
+    // Extra text for the "From the archive" note shown on older posts.
+    archiveNote: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     originalURL: z.url().optional(),

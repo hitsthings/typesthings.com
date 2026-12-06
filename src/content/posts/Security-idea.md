@@ -5,13 +5,12 @@ date: 2013-12-17T03:07:41.826Z
 editDate: 2013-12-17T03:07:41.826Z
 originalURL: http://www.noiregrets.com/blog/2013/12/17/bee92c07/Security-idea
 published: true
+archiveNote: "What can I say, I've grown since then. This isn't a great idea and plenty of better ideas have come out since that don't rely on random security requirements!"
 tags:
   - eccentricity
   - security
 ---
 
-
-*What can I say, I've grown since then. This isn't a great idea and plenty of better ideas have come out since that don't rely on random security requirements!*
 
 You know how some sites say your password has to be at least 6 characters? That's good for security in that more characters are harder to brute force.
 
