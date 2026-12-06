@@ -1,5 +1,6 @@
 ---
 title: Released
+logo: ../../assets/logos/released.svg
 summary: An Atlassian-integrated app that teams use to publish public roadmaps and release notes and to collect end-user feedback.
 url: https://released.so
 role: Co-founder & CTO

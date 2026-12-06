@@ -21,8 +21,10 @@ const posts = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects', generateId: fileId }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
+    // Square logo shown beside the title, relative to the project file.
+    logo: image().optional(),
     summary: z.string(),
     url: z.url().optional(),
     role: z.string().optional(),

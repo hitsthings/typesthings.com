@@ -185,6 +185,19 @@ time {
   margin: 0;
 }
 
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-logo {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .project-card p {
   margin-block: 0.5rem 0;
 }

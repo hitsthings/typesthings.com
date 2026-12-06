@@ -1,5 +1,6 @@
 ---
 title: Atlassian Bitbucket Server
+logo: ../../assets/logos/bitbucket.svg
 summary: Founding frontend engineer and de facto frontend architect of Bitbucket Server (originally Stash), then team lead.
 url: https://www.atlassian.com/software/bitbucket/enterprise/data-center
 role: JavaScript Developer → Senior → Team Lead
