@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://typesthings.com/sitemap-index.xml

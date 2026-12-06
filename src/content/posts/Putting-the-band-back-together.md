@@ -1,6 +1,7 @@
 ---
 title: Putting the band back together
 date: 2020-09-10
+description: "Seven years between posts: kids, Bitbucket Server, leaving Atlassian, and starting WellBread."
 tags:
   - The making of...
 ---

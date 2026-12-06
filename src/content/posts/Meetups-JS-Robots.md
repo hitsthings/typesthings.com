@@ -2,6 +2,7 @@
 title: Meetups, JS, Robots
 id: d0b4bf4dd5ab65c5d478b0a512567aad
 date: 2012-11-21T12:03:44.094Z
+description: "Notes from JSConf AU and SydJS: Brendan Eich on ES6, Isaac Schlueter on Node streams, and remote-controlled drones."
 editDate: 2012-11-21T12:03:44.094Z
 originalURL: http://www.noiregrets.com/blog/2012/11/21/d0b4bf4d/Meetups-JS-Robots
 published: true

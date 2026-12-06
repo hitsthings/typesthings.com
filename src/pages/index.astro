@@ -10,9 +10,20 @@ import portrait from '../assets/adam.jpg';
 
 const recentPosts = (await getPublishedPosts()).slice(0, 5);
 const featured = (await getProjects()).filter((p) => p.data.featured);
+
+const person = {
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  image: new URL(portrait.src, Astro.site).href,
+  description: site.description,
+  jobTitle: site.jobTitle,
+  worksFor: { '@type': 'Organization', ...site.employer },
+  sameAs: site.links.map((link) => link.url),
+};
 ---
 
-<Base pageClass="home">
+<Base pageClass="home" jsonLd={person}>
   <section class="panel intro">
     <div class="intro-head">
       <Image class="portrait" src={portrait} alt="" width={200} height={200} loading="eager" />

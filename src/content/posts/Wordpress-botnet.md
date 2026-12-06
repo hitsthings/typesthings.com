@@ -2,6 +2,7 @@
 title: "Wordpress: Botnet bait"
 id: e142d86fdd8d84e5ee88631021ab879a
 date: 2012-12-30T10:16:56.869Z
+description: "How a botnet of 151 IP addresses broke into a WordPress blog through TimThumb, and what we did to lock it down."
 editDate: 2013-06-25T10:11:45.745Z
 originalURL: http://www.noiregrets.com/blog/2012/12/30/e142d86f/Wordpress-Botnet-bait
 published: true

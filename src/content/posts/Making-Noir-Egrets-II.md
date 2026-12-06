@@ -2,6 +2,7 @@
 title: "Making Noir Egrets, Part II: Hello blogosphere"
 id: 461ce40bb59fe426bd9474269e7a646a
 date: 2012-11-18T03:48:55.628Z
+description: "Writing my own blog engine with MongoDB, Mongoose, Markdown and Browserify, and what I learned about each."
 editDate: 2012-12-30T10:31:36.915Z
 originalURL: http://www.noiregrets.com/blog/2012/11/18/461ce40b/Making-Noir-Egrets-Part-II-Hello-blogosphere
 published: true

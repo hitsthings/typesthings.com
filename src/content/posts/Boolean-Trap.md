@@ -2,6 +2,7 @@
 title: Escaping the Boolean Trap in JS
 id: 0cac86a9e9f65a843883b0db7dfa4122
 date: 2013-01-20T21:12:59.185Z
+description: "Boolean parameters make JavaScript calls like .stop(true, false) unreadable. A dynamic-typing trick makes each argument say what it means."
 editDate: 2013-01-20T21:30:45.357Z
 originalURL: http://www.noiregrets.com/blog/2013/01/20/0cac86a9/Escaping-the-Boolean-Trap-in-JS
 published: true

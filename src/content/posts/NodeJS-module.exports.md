@@ -2,6 +2,7 @@
 title: "NodeJS - module.exports vs exports"
 id: e40baf63cbf7cc36ee6d53934e74cc30
 date: 2013-10-19T01:51:21.103Z
+description: "Why module.exports is what require() actually returns, and how variables vs. values explain the difference from exports."
 editDate: 2013-10-20T02:30:12.829Z
 originalURL: http://www.noiregrets.com/blog/2013/10/19/e40baf63/NodeJS-module-exports-vs-exports
 published: true

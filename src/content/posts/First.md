@@ -2,6 +2,7 @@
 title: "first!"
 id: 5ae7043ae3ed03c16227e39ddcc753e5
 date: 2012-06-17T09:35:52.149Z
+description: "The first post on my first website."
 editDate: 2012-06-17T09:35:52.149Z
 originalURL: http://www.noiregrets.com/blog/2012/06/17/5ae7043a/first-
 published: true

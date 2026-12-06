@@ -2,6 +2,7 @@
 title: "On the Alignment of Purpose and Business"
 id: 74c78de8
 date: 2025-06-02T00:55:23.368Z
+description: "A 2013 essay to fellow Atlassians: if our purpose is to advance humanity, we should measure advancement, not just impact."
 editDate: 2025-06-02T00:55:23.368Z
 published: true
 tags:

@@ -2,6 +2,7 @@
 title: "Making Noir Egrets, Part I: The Middleware Way"
 id: 22b9b500075119a2c16473b03e14e286
 date: 2012-06-30T10:35:56.172Z
+description: "Building a personal site with Node and Express, and why Connect's middleware model is such a good fit."
 editDate: 2012-06-30T13:49:40.172Z
 originalURL: http://www.noiregrets.com/blog/2012/06/30/22b9b500/Making-Noir-Egrets-Part-I-The-Middleware-Way
 published: true

@@ -2,6 +2,7 @@
 title: "Functional NodeJS -  callback composition"
 id: c2c15dbf38d1e48e15554d69d02c9e2b
 date: 2013-09-08T06:53:28.472Z
+description: "Working through partial, compose and a new partialRight to combine Node-style asynchronous callbacks, one functional step at a time."
 editDate: 2013-10-19T01:54:02.858Z
 originalURL: http://www.noiregrets.com/blog/2013/09/08/c2c15dbf/Functional-NodeJS-callback-composition
 published: true

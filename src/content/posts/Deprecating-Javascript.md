@@ -2,6 +2,7 @@
 title: Deprecating Javascript
 id: 9be8eb4d51fffc3a67431caf7187c0d8
 date: 2013-03-25T11:17:13.460Z
+description: "JavaScript has no compile step to warn about deprecated APIs, so warn at runtime instead: patterns for deprecating functions and data."
 editDate: 2013-03-25T11:17:13.460Z
 originalURL: http://www.noiregrets.com/blog/2013/03/25/9be8eb4d/Deprecating-Javascript
 published: true

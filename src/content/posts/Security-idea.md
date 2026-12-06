@@ -2,6 +2,7 @@
 title: Security idea
 id: bee92c0726b0bd8e2ee8ff565c5d4233
 date: 2013-12-17T03:07:41.826Z
+description: "Minimum password lengths make \"123456\" the obvious guess. What if the requirements were randomized?"
 editDate: 2013-12-17T03:07:41.826Z
 originalURL: http://www.noiregrets.com/blog/2013/12/17/bee92c07/Security-idea
 published: true
