@@ -6,5 +6,5 @@ repo: https://github.com/hitsthings/camera-heart-rate-ios
 stack: [Swift, Combine, Signal processing]
 kind: open-source
 featured: true
-order: 3
+order: 4
 ---
