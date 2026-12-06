@@ -108,6 +108,11 @@ nav ul,
   padding: 0;
 }
 
+/* Keep the nav on the right when the home page omits the site name. */
+.site-head nav {
+  margin-left: auto;
+}
+
 nav a {
   color: var(--muted);
   text-decoration: none;
@@ -122,11 +127,21 @@ main section {
   margin-block: 3rem;
 }
 
+.intro-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.intro-head h1 {
+  margin: 0;
+}
+
 .portrait {
-  display: block;
+  flex-shrink: 0;
   width: 100px;
   height: 100px;
-  margin-bottom: 1.5rem;
   border-radius: 50%;
   object-fit: cover;
 }

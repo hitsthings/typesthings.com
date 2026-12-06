@@ -14,10 +14,15 @@ const featured = (await getProjects()).filter((p) => p.data.featured);
 
 <Base>
   <section class="intro">
-    <Image class="portrait" src={portrait} alt={site.name} width={100} height={100} densities={[1, 2]} loading="eager" />
-    <h1>{site.name}</h1>
-    <p class="lede">{site.description}</p>
-    <p>I like to type things. Mostly about web development and startups.</p>
+    <div class="intro-head">
+      <Image class="portrait" src={portrait} alt="" width={100} height={100} densities={[1, 2]} loading="eager" />
+      <h1>{site.name}</h1>
+    </div>
+    <p class="lede">
+      Hi! I’m Adam! I’m the co-founder and CTO of <a href="https://released.so">Released</a>. Before that, I was a
+      founding engineer and team lead on Atlassian’s Bitbucket Server.
+    </p>
+    <p>Using my thumbs since TI-86s.</p>
   </section>
 
   {

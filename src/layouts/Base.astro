@@ -38,7 +38,7 @@ const current = Astro.url.pathname;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-head wrapper">
-      <a class="site-name" href="/">{site.name}</a>
+      {current !== '/' && <a class="site-name" href="/">{site.name}</a>}
       <nav aria-label="Main">
         <ul>
           {
