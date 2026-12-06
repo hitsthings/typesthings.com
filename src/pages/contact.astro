@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="Get in touch">
+  <h1>Get in touch!</h1>
+  <p>I’d love to hear from you. Send me a message!</p>
+  <ul class="contact-links">
+    <li><a href={`mailto:${site.email}`}>Email</a></li>
+    {site.links.map((link) => <li><a href={link.url} rel="me">{link.text}</a></li>)}
+  </ul>
+</Base>

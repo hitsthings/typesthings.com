@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getProjects, hasCaseStudy, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = (await getProjects()).filter(hasCaseStudy);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, url, role, period, stack } = project.data;
+---
+
+<Base title={title} description={summary} type="article">
+  <article class="post">
+    <header>
+      <h1>{title}</h1>
+      {(role || period) && <p class="meta">{[role, period].filter(Boolean).join(' · ')}</p>}
+      {url && <p><a href={url}>{new URL(url).hostname}</a></p>}
+      {stack.length > 0 && <ul class="tags">{stack.map((item) => <li>{item}</li>)}</ul>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

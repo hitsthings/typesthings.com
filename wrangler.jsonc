@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "typesthings",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Enables `wrangler preview` for pull request deployments.
+  "previews": {},
+  // www.typesthings.com redirects here via a Cloudflare Redirect Rule.
+  "routes": [{ "pattern": "typesthings.com", "custom_domain": true }]
+}
