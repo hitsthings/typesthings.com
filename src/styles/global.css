@@ -5,7 +5,6 @@
   --bg: #fdfdfc;
   --fg: #1d1d1f;
   --muted: #6b6b70;
-  --accent: #1f5fa8;
   --rule: #e4e4e7;
   --surface: #f4f4f5;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -18,7 +17,6 @@
     --bg: #121214;
     --fg: #ececef;
     --muted: #9b9ba3;
-    --accent: #7cb4f5;
     --rule: #2a2a2e;
     --surface: #1c1c20;
   }
@@ -45,8 +43,17 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--fg);
   text-underline-offset: 0.2em;
+}
+
+a:visited {
+  color: var(--muted);
+}
+
+/* Header links always show their normal colours. */
+.site-name:visited {
+  color: var(--fg);
 }
 
 h1,
@@ -176,9 +183,7 @@ time {
 }
 
 .project-card {
-  padding: 1.25rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.5rem;
+  padding-block: 1.25rem;
 }
 
 .project-card h3 {
