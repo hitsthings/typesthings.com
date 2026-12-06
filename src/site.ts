@@ -1,3 +1,5 @@
+import type { IconName } from './components/Icon.astro';
+
 export const site = {
   name: 'Adam Ahmed',
   title: 'Adam Ahmed — typesthings',
@@ -6,9 +8,9 @@ export const site = {
   email: 'hitsthings+typesthings.com@gmail.com',
   socialImage: '/images/social-share.jpg',
   links: [
-    { text: 'LinkedIn', url: 'https://www.linkedin.com/in/adamahmed/' },
-    { text: 'GitHub', url: 'https://github.com/hitsthings' },
-  ],
+    { text: 'LinkedIn', url: 'https://www.linkedin.com/in/adamahmed/', icon: 'linkedin' },
+    { text: 'GitHub', url: 'https://github.com/hitsthings', icon: 'github' },
+  ] satisfies { text: string; url: string; icon: IconName }[],
   nav: [
     { text: 'Projects', url: '/projects/' },
     { text: 'Writing', url: '/posts/' },

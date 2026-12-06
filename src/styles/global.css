@@ -207,13 +207,14 @@ time {
   gap: 0.75rem;
 }
 
-.github-link {
+.icon-link,
+.icon-link:visited {
   display: inline-flex;
   color: var(--muted);
 }
 
-.github-link:hover,
-.github-link:focus-visible {
+.icon-link:hover,
+.icon-link:focus-visible {
   color: var(--fg);
 }
 
@@ -301,10 +302,23 @@ time {
   font-size: 1rem;
 }
 
+.site-foot p {
+  margin: 0;
+}
+
+.site-foot .social-links {
+  align-items: center;
+}
+
+.social-links li {
+  display: flex;
+}
+
 .site-foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   padding-block: 3rem;
   margin-top: 4rem;

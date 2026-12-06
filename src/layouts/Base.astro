@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { site } from '../site';
 
 interface Props {
@@ -60,9 +61,21 @@ const current = Astro.url.pathname;
     </main>
     <footer class="site-foot wrapper">
       <p>© {new Date().getFullYear()} {site.name}</p>
-      <ul>
-        {site.links.map((link) => <li><a href={link.url} rel="me">{link.text}</a></li>)}
-        <li><a href="/feed.xml">RSS</a></li>
+      <ul class="social-links">
+        {
+          site.links.map((link) => (
+            <li>
+              <a class="icon-link" href={link.url} rel="me" aria-label={link.text} title={link.text}>
+                <Icon name={link.icon} size={20} />
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="icon-link" href="/feed.xml" aria-label="RSS feed" title="RSS feed">
+            <Icon name="rss" size={20} />
+          </a>
+        </li>
       </ul>
     </footer>
   </body>
