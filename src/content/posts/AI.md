@@ -1,5 +1,5 @@
 ---
-title: TODO title
+title: The real problem with AI? Our lack of democracy
 date: 2026-12-05
 description: AI isn't a technical conundrum, it's a political one.
 tags:
