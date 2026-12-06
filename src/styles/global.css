@@ -122,6 +122,15 @@ main section {
   margin-block: 3rem;
 }
 
+.portrait {
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .intro .lede {
   font-size: 1.25rem;
 }
