@@ -1,208 +1,76 @@
-# A simple starter kit for Eleventy
+# typesthings.com
 
-Hylia is a lightweight [Eleventy](https://11ty.io) starter kit with [Netlify CMS](https://www.netlifycms.org/) pre-configured, so that you can one-click install a progressive, accessible blog in minutes. It also gives you a well organised starting point to extend it for yourself.
+Source for [typesthings.com](https://typesthings.com), Adam Ahmed's personal site: projects and writing.
 
-Get started now by **[deploying Hylia to Netlify.][deploy-to-netlify]**
+Built with [Astro](https://astro.build) and served as static assets from a [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/).
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)][deploy-to-netlify]
+## Development
 
-<img src="https://hankchizljaw.imgix.net/hylia-github.jpg?auto=format&q=60" width="550" />
+Requires Node 22+ (see `.nvmrc`).
 
-## Features
+```sh
+npm install
+npm run dev       # local dev server at http://localhost:4321
+npm run build     # type-check with astro check, then build to dist/
+npm run preview   # build, then serve dist/ locally through Wrangler
+```
 
-Hylia version 0.7.0 features:
+`npm run preview` runs `wrangler dev`, which needs the `workerd` binary. If npm skipped its install script, run `npm install-scripts approve workerd` first.
 
-✍️ A pre-configured [Netlify CMS](https://www.netlifycms.org/) setup  
-🎨 Customisable design tokens to make it your own  
-🌍 Customisable global data and navigation  
-📂 Tags and tag archives  
-✅ Progressively enhanced, semantic and accessible  
-🎈 _Super_ lightweight front-end  
-🚰 Sass powered CSS system with utility class generator  
-⚙️ Service worker that caches pages so people can read your articles offline  
-🚀 An RSS feed for your posts  
-💌 A basic contact form, ready for [Netlify Forms](https://docs.netlify.com/forms/setup/#html-forms)
+## Content
 
-## Roadmap
+| What | Where |
+| --- | --- |
+| Posts | `src/content/posts/*.md` |
+| Projects | `src/content/projects/*.md` |
+| Site name, bio, links and nav | `src/site.ts` |
+| Images and other static files | `public/` |
 
-💬 [Netlify Forms](https://www.netlify.com/docs/form-handling/) powered comments  
-💡 ~~Dark/Light mode toggle~~ [Added in 0.4.0](https://github.com/hankchizljaw/hylia/releases/tag/0.4.0)  
-🗣 Webmentions  
-📖 Pagination  
-🐦 Web sharing API integration  
-🗒 Offline mode with links to cached pages  
-📄 Documentation site  
-💅 Proper Sass documentation  
-✍️ Proper CMS documentation  
-🖼 A facility for you to be able to add your logo / branding  
+Frontmatter for both collections is validated against the schemas in `src/content.config.ts`, so the build fails on a missing or mistyped field.
 
+### Posts
+
+A post's file name is its URL: `src/content/posts/Boolean-Trap.md` is served at `/posts/Boolean-Trap/`. Don't rename existing posts, or old links will break.
+
+```yaml
 ---
-
-## Getting started
-
-### Method one: One-Click Deploy to Netlify
-
-You can [deploy Hylia to Netlify with one click][deploy-to-netlify] and you’ll be up and running in minutes!
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)][deploy-to-netlify]
-
-I recorded a quick start video of me deploying Hylia to Netlify and getting the CMS set up. [Check it out here](https://youtu.be/0hM_0BH-Y_A).
-
-### Method two: Clone / Fork
-
-1. Clone or fork this repo: `git clone https://github.com/hankchizljaw/hylia`
-2. `cd` into the project directory and run `npm install`
-3. Once all the dependencies are installed run `npm start`
-4. Open your browser at `http://localhost:8080` and away you go!
-
-## Terminal commands
-
-### Serve the site locally
-
-```bash
-npm start
-```
-
-### Build a production version of the site
-
-```bash
-npm run production
-```
-
-### Compile Sass
-
-```bash
-npm run sass:process
-```
-
-### Re-generate design tokens for Sass
-
-```bash
-npm run sass:tokens
-```
-
-## Getting started with the CMS
-
-Before you can use the CMS, you need to do some config in Netlify. Luckily they provide a [very handy guide to get started](https://www.netlify.com/docs/identity/).
-
-In short, though:
-
-- Once you’ve set up the site on Netlify, go to “Settings” > “Identity” and enable Identity
-- Scroll down to the “Git Gateway” area, click “Enable Git Gateway” and follow the steps
-- Click the “Identity” tab at the top
-- Once you’ve enabled identity, click “Invite Users”
-- Check the invite link in your inbox and click the link in the email that’s sent to you
-- Set a password in the popup box
-- Go to `/admin` on your site and login
-- You’re in and ready to edit your content!
-
-## Design Tokens and Styleguide
-
-### Design Tokens
-
-Although Hylia has a pretty simple design, you can configure the core design tokens that control the colours, size ratio and fonts.
-
+title: Escaping the Boolean Trap in JS
+date: 2013-01-20
+description: Optional summary for search results and link previews
+tags: [API, JS tips]
+draft: true # optional; drafts and future-dated posts aren't published
 ---
-
-**Note**: _Credit must be given to the hard work [Jina Anne](https://twitter.com/jina) did in order for the concept of design tokens to even exist. You should watch [this video](https://www.youtube.com/watch?v=wDBEc3dJJV8), then [read this article](https://the-pastry-box-project.net/jina-bolton/2015-march-28) and then sign up for [this course](https://aycl.uie.com/virtual_seminars/design_tokens_scaling_design_with_a_single_source_of_truth) to expand your knowledge._
-
----
-
-To change the design tokens in the CMS, find the “Globals” in the sidebar then in the presented options, select “Theme Settings”.
-
-To change the design tokens directly, edit [`_src/data/tokens.json`](https://github.com/hankchizljaw/hylia/blob/master/src/_data/tokens.json).
-
-The tokens are converted into maps that the Sass uses to compile the front-end CSS, so make sure that you maintain the correct structure of `tokens.json`.
-
-### Styleguide
-
-Your version of Hylia ships with a Styleguide by default. You can see a demo of the Styleguide at <https://hylia.website/styleguide/>.
-
-You can edit the Styleguide by opening [`src/styleguide.njk`](https://github.com/hankchizljaw/hylia/blob/master/src/styleguide.njk). If you don’t want the Styleguide, delete that file and the page will vanish.
-
-## Sass
-
-Hylia is based on the [WIP v2 version of Stalfos](https://github.com/hankchizljaw/stalfos/tree/feature/v2), which currently has no documentation (I know, I’m bad). Here is some very basic documentation for elements of the new framework that you will encounter on this project.
-
-### Configuration
-
-The whole Sass system is powered by central config file, which lives here: [`_src/scss/_config.scss`](https://github.com/hankchizljaw/hylia/blob/master/src/scss/_config.scss).
-
-Before Sass is compiled, a `_tokens.scss` file is generated from the [design tokens config](https://github.com/hankchizljaw/hylia/blob/master/src/_data/tokens.json) which is required.
-
-Key elements:
-
-- `$stalfos-size-scale`: A token driven size scale which by default, is a “Major Third” scale
-- `$stalfos-colors`: A token driven map of colours
-- `$stalfos-util-prefix`: All pre-built, framework utilities will have this prefix. Example: the wrapper utility is '.sf-wrapper' because the default prefix is 'sf-'
-- `$metrics`: Various misc metrics to use around the site
-- `$stalfos-config`: This powers everything from utility class generation to breakpoints to enabling/disabling pre-built components/utilities
-
-### How to create a new utility class with the generator
-
-The utility class generator lets you generate whatever you want, with no opinions on class name or properties affected.
-
-To add a new class, add another item to the exists `$stalfos-config` map. This example adds a utility for floating elements.
-
-```scss
-'float':('items':('left':'left','right': 'right'
-  ),
-  'output': 'responsive',
-  'property': 'float'
-);
 ```
 
-The `output` is set to `responsive` which means every breakpoint will generate a prefixed class for itself. If you only wanted elements to float left in the `md` breakpoint, you’d now be able to add a class of `md:float-left` to your HTML elements.
+Posts more than five years old show a "From the archive" note.
 
-If you only want standard utility classes generating, set the `output` to `standard`.
+### Projects
 
-### Functions
+```yaml
+---
+title: Released
+summary: One or two sentences shown on project cards.
+url: https://released.so
+role: Co-founder & CTO
+period: 2022 – present
+stack: [TypeScript, React]
+kind: work # work | volunteer | open-source
+featured: true # show on the home page
+order: 1 # lower numbers sort first
+---
+```
 
-#### `get-color($key)`
+A project with Markdown below its frontmatter gets its own case-study page at `/projects/<file-name>/`. Without a body, its card links to `url`.
 
-Function tries to match the passed `$key` with the `$stalfos-colors` map. Returns null if it can’t find a match.
+## Deployment
 
-#### `get-config-value($key, $group)`
+Deploys run from GitHub Actions using [`cloudflare/wrangler-action`](https://github.com/cloudflare/wrangler-action):
 
-Returns back a 1 dimensional (key value pair) config value if available.
+- **Production** (`.github/workflows/production.yml`): every push to `main` runs `wrangler deploy` to https://typesthings.com.
+- **Preview** (`.github/workflows/preview.yml`): every pull request gets a [Workers Preview](https://developers.cloudflare.com/workers/previews/) deployment, linked from the PR. Previews don't affect the live site.
 
-#### `get-size($ratio-key)`
+Both need a `CLOUDFLARE_API_TOKEN` repository secret (Workers edit permissions) and a `CLOUDFLARE_ACCOUNT_ID` repository variable.
 
-Function tries to match the passed `$ratio-key` with the `$stalfos-size-scale`. Returns null if it can’t find a match.
+Worker settings live in `wrangler.jsonc`. Only `typesthings.com` is attached to the Worker; `www.typesthings.com` is redirected to it by a Cloudflare Redirect Rule.
 
-### Mixins
-
-#### `apply-utility($key, $value-key)`
-
-Grabs the property and value of one of the `$stalfos-config utilities` that the generator will generate a class for.
-
-#### `media-query($key)`
-
-Pass in the key of one of your breakpoints set in `$stalfos-config['breakpoints']` and this mixin will generate the `@media` query with your configured value.
-
-## CMS
-
-Hylia has [Netlify CMS](https://www.netlifycms.org/) pre-configured as standard. You can customise the configuration by editing [`src/admin/config.yml`](https://github.com/hankchizljaw/hylia/blob/master/src/admin/config.yml).
-
-### Content that you can edit
-
-The basic CMS setup allows you to edit the following:
-
-- **Home page**: Edit the content on your homepage
-- **Posts**: Create and edit blog posts
-- **Generic pages**: Create generic pages that use a similar layout to posts
-- **Global site data**: Various bits of global site data such as your url, title, posts per page and author details
-- **Navigation**: Edit your primary navigation items
-- **Theme**: Edit the design tokens that power the site’s theme
-
-## Get involved
-
-This project is _super_ early and feedback is very much welcome. In order to keep things running smooth, please consult the [contribution guide and code of conduct](https://github.com/hankchizljaw/hylia/blob/master/contributing.md).
-
-The stuff that I need the most help with is:
-
-- Documentation
-- [Webmentions](https://www.w3.org/TR/webmention/)
-- Performance
-
-[deploy-to-netlify]: https://app.netlify.com/start/deploy?repository=https://github.com/hankchizljaw/hylia&stack=cms
+To deploy by hand: `npx wrangler login`, then `npm run deploy`.
