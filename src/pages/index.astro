@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
 import { getPublishedPosts } from '../lib/posts';
 import { getProjects } from '../lib/projects';
 import { site } from '../site';
@@ -29,17 +29,16 @@ const featured = (await getProjects()).filter((p) => p.data.featured);
   </section>
 
   {
-    featured.length > 0 && (
-      <section class="panel" id="work">
-        <h2>Selected work</h2>
-        <div class="project-grid">
-          {featured.map((project) => (
-            <ProjectCard project={project} />
-          ))}
-        </div>
-        <p class="more"><a href="/projects/">All projects →</a></p>
+    featured.map((project, i) => (
+      <section class="panel" id={i === 0 ? 'work' : undefined}>
+        <FeaturedProject project={project} align={(featured.length - 1 - i) % 2 ? 'right' : 'left'} />
+        {i === featured.length - 1 && (
+          <p class="more">
+            <a href="/projects/">All projects →</a>
+          </p>
+        )}
       </section>
-    )
+    ))
   }
 
   <section class="panel" id="writing">

@@ -40,7 +40,7 @@ const projects = defineCollection({
     role: z.string().optional(),
     period: z.string().optional(),
     stack: z.array(z.string()).default([]),
-    kind: z.enum(['work', 'volunteer', 'open-source']).default('work'),
+    kind: z.enum(['work', 'side-project', 'volunteer', 'open-source']).default('work'),
     // Featured projects appear on the home page.
     featured: z.boolean().default(false),
     // Lower numbers sort first.

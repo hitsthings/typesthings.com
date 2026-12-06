@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" role="img" aria-label="Sortition USA">
 <title>Sortition USA</title>
-<circle cx="0" cy="0" r="49.5" fill="#fff" stroke="#e4e4e7"/>
+<circle cx="0" cy="0" r="49.5" fill="#fff"/>
 
 <circle cx="0.0" cy="-34.0" r="7" fill="#B8321F"/>
 <circle cx="20.0" cy="-27.5" r="7" fill="#A06A00"/>

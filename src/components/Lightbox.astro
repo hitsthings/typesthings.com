@@ -1,7 +1,8 @@
 ---
 // Click (or Enter on) an image in post or case study content to view it full size.
 // Turn it off for a page with `lightbox: false` in frontmatter, or per HTML image with
-// data-lightbox="off". data-lightbox="on" forces it on, even for small images.
+// data-lightbox="off". data-lightbox="on" forces it on, even for small images. Images in a
+// row are always enlargeable.
 ---
 
 <dialog class="lightbox" aria-label="Image viewer">
@@ -29,7 +30,7 @@
   function makeZoomable(img: HTMLImageElement) {
     const setting = img.closest<HTMLElement>('[data-lightbox]')?.dataset.lightbox;
     if (setting === 'off') return;
-    if (setting !== 'on' && img.width < MIN_WIDTH) return;
+    if (setting !== 'on' && !img.closest('.image-row') && img.width < MIN_WIDTH) return;
     img.classList.add('zoomable');
     img.tabIndex = 0;
     img.setAttribute('role', 'button');

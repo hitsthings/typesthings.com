@@ -1,8 +1,17 @@
 import { visit } from 'unist-util-visit';
 
+const isImage = (node) =>
+  node.type === 'element' &&
+  (node.tagName === 'img' ||
+    (node.tagName === 'a' && node.children.length === 1 && node.children[0].tagName === 'img'));
+
+const isFiller = (node) =>
+  (node.type === 'text' && !node.value.trim()) || (node.type === 'element' && node.tagName === 'br');
+
 /**
- * Lazy-loads images in Markdown content, and wraps images that have a
- * title in a <figure> with the title as its caption.
+ * Lazy-loads images in Markdown content, wraps images that have a title in a
+ * <figure> with the title as its caption, and lays out a paragraph of several
+ * images (written on consecutive lines) as a row.
  */
 export default function rehypeImages() {
   return (tree) => {
@@ -33,6 +42,14 @@ export default function rehypeImages() {
       } else {
         parent.children[index] = figure;
       }
+    });
+
+    visit(tree, 'element', (node) => {
+      if (node.tagName !== 'p') return;
+      const items = node.children.filter((child) => !isFiller(child));
+      if (items.length < 2 || !items.every(isImage)) return;
+      node.properties.className = ['image-row'];
+      node.children = items;
     });
   };
 }

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import GitHubLink from './GitHubLink.astro';
+import { hasCaseStudy, type Project } from '../lib/projects';
+
+const assets = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{png,jpg,jpeg,webp,avif,gif}', {
+  eager: true,
+});
+
+// The first local image in a project's story, shown beside it on the home page.
+function firstImage(project: Project) {
+  const match = project.body?.match(/!\[([^\]]*)\]\(([^)\s]+)/);
+  if (!match) return undefined;
+  const [, alt, src] = match;
+  const path = new URL(src, 'file:///src/content/projects/').pathname;
+  const image = assets[path]?.default;
+  return image && { image, alt };
+}
+
+interface Props {
+  project: Project;
+  align?: 'left' | 'right';
+}
+
+const { project, align = 'left' } = Astro.props;
+const { title, logo, summary, url, repo, role, period, stack } = project.data;
+const caseStudy = hasCaseStudy(project) ? `/projects/${project.id}/` : undefined;
+const titleHref = caseStudy ?? url ?? repo;
+const preview = firstImage(project);
+---
+
+<div class:list={['feature-row', { 'has-image': preview, 'feature-row-right': align === 'right' }]}>
+  <div class:list={['feature', { 'feature-right': align === 'right' }]}>
+    <p class="eyebrow">Selected work</p>
+    <div class="feature-title">
+      {logo && <Image class="feature-logo" src={logo} alt="" width={56} height={56} />}
+      <h2>{titleHref ? <a href={titleHref}>{title}</a> : title}</h2>
+      {repo && <GitHubLink href={repo} />}
+    </div>
+    {(role || period) && <p class="meta">{[role, period].filter(Boolean).join(' · ')}</p>}
+    <p class="feature-summary">{summary}</p>
+    {stack.length > 0 && <ul class="tags">{stack.map((item) => <li>{item}</li>)}</ul>}
+    {
+      (caseStudy || url) && (
+        <p class="feature-links">
+          {caseStudy && <a href={caseStudy}>Read the story →</a>}
+          {url && <a href={url}>Visit {new URL(url).hostname.replace(/^www\./, '')} ↗</a>}
+        </p>
+      )
+    }
+  </div>
+  {
+    preview && (
+      <a class="feature-image" href={titleHref}>
+        <Image src={preview.image} alt={preview.alt} widths={[480, 960]} sizes="(min-width: 64rem) 30rem, 100vw" />
+      </a>
+    )
+  }
+</div>
