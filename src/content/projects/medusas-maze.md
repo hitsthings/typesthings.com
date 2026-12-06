@@ -34,7 +34,7 @@ And multiple stages to a game.
 ![Escape](../../assets/projects/medusas-maze/6-escape.png)
 ![Reveal](../../assets/projects/medusas-maze/8-reveal.png)
 
-No chance I could have done this in a weekend before AI. I go into it in depth in [AI](../posts/AI), but just like with the Internet, the world won't be the same.
+No chance I could have done this in a weekend before AI. I go into it in depth in [AI](../posts/AI), but just like with the Internet, the world won't be the same after this new tech.
 
 This game was fun to make though! My kids made the creative decisions and of course refined it through playtesting. I set up the infrastructure for it and made sure Claude did things in a maintainable way. But I didn't write any code at all. Just prose.
 

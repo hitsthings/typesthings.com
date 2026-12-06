@@ -25,5 +25,3 @@ This has been an amazing experience for me, understanding the full scope of what
 [![Feedback](../../assets/projects/released/feedback.webp)](https://released.so)
 
 And I think it's an amazingly useful product for people using Jira who want to communicate with their customers. Check it out!
-
-
