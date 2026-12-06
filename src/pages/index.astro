@@ -28,7 +28,7 @@ const featured = (await getProjects()).filter((p) => p.data.featured);
   {
     featured.length > 0 && (
       <section>
-        <h2>Selected work</h2>
+        <h2 class="roomy">Selected work</h2>
         <div class="project-grid">
           {featured.map((project) => (
             <ProjectCard project={project} />
@@ -40,7 +40,7 @@ const featured = (await getProjects()).filter((p) => p.data.featured);
   }
 
   <section>
-    <h2>Recent writing</h2>
+    <h2 class="roomy">Recent writing</h2>
     <PostList posts={recentPosts} />
     <p><a href="/posts/">All writing →</a></p>
   </section>

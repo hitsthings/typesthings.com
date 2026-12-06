@@ -146,6 +146,11 @@ main > section > h2 {
   font-size: 1.25rem;
 }
 
+/* A little more room around the text for the home page headings. */
+main > section > h2.roomy {
+  padding: 0.85em 2em;
+}
+
 main > section > h2::before {
   content: '';
   position: absolute;
